@@ -18,17 +18,17 @@ def setup_plot_style():
 
 
 def plot_with_fit(x, y, connect_points = False, y_err=None, x_fit=None, y_fit=None, y_fit_upper=None, y_fit_lower=None,
-    vlines=None, xlabel="x", ylabel="y", title="",filename=None, log_y=False, log_x=False, fit_label="Fit",
+    vlines=None, extra_fits =None,  xlabel="x", ylabel="y", title="",filename=None, log_y=False, log_x=False, fit_label="Fit",
     error_label=r"Fehlerkurven $\pm 1\sigma$", output_dir="figures", annotation=None,):
 
-    fmt_data = "k.-" if connect_points else "k."
+    fmt_data = "o-" if connect_points else "o"
 
     #Plot-Stil anwenden und Diagramm erstellen
     setup_plot_style()
     fig, ax = plt.subplots()
 
     #Messdaten mit Fehlerbalken
-    ax.errorbar(x, y, yerr=y_err,fmt="o", capsize=3,  label="Messdaten", color="black", markersize=2,)
+    ax.errorbar(x, y, yerr=y_err,fmt=fmt_data, capsize=3,  label="Messdaten", color="black", markersize=2,)
 
     # Fit-Kurve einzeichnen
     hat_fit_daten = x_fit is not None and y_fit is not None
@@ -56,6 +56,14 @@ def plot_with_fit(x, y, connect_points = False, y_err=None, x_fit=None, y_fit=No
                 x_err = linie["x_err"]
                 alpha_val = linie.get("alpha", 0.2)
                 ax.axvspan(x_position - x_err, x_position + x_err, color=farbe, alpha=alpha_val)
+
+    if extra_fits is not None:
+        for i, fit in enumerate(extra_fits):
+            farbe = fit.get("color", f"C{i+1}")
+            stil = fit.get("linestyle", "-")
+            breite = fit.get("linewidth", 1.8)
+            beschriftung = fit.get("label", f"Fit {i+2}")
+            ax.plot(fit["x"], fit["y"], linestyle=stil, color=farbe, linewidth=breite, label=beschriftung)
 # Achsenskalierung
     if log_x:
         ax.set_xscale("log")

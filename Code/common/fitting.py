@@ -9,6 +9,10 @@ def linear(x, m, c):
     """Lineare Ausgleichsgerade (z.B. Induktion, Kalibrierung)"""
     return m * x + c
 
+def linear_log(x, m, c):
+    """Lineare Ausgleichsgerade (z.B. Induktion, Kalibrierung)"""
+    return m * np.log10(x) + c
+
 def linear_origin(x, m):
     """Ursprungsgerade (z.B. Rauschspannung vs. Widerstand)"""
     return m * x
@@ -33,7 +37,11 @@ def moseley(z, A, sigma):
     """Moseley-Gesetz für Röntgenfluoreszenz (sqrt(E) vs Z)"""
     return A * (z - sigma)
 
+def arctan_fit_hoch(x, a, offset):
+    return (np.arctan(a / x) * (180 / np.pi)) + offset
 
+def arctan_fit_tief(x, a, offset):
+    return (-np.arctan(x / a) * (180 / np.pi)) + offset
 
 def perform_fit(model, x, y, y_err=None, p0=None, bounds=(-np.inf, np.inf)):
     if y_err is not None:
